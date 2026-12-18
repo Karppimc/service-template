@@ -54,3 +54,10 @@ docker run --rm --read-only --cap-drop ALL --user 65532:65532 -p 8080:8080 servi
 - It stops within 20 seconds of SIGTERM.
 - It logs to stdout; the platform collects the logs.
 - Traffic out of its namespace is denied except DNS. A service that calls something outside adds a NetworkPolicy for it.
+
+## Keeping a service up to date
+
+A repository created from a template does not follow the template afterwards: a fix here reaches existing services only when each copies it. When the template changes its base images, Go version or CI pins, apply the same change in the service in a pull request, and let its CI prove it. For example, the Go update for the standard library CVEs:
+
+- `Dockerfile`: the `FROM golang:<version>-alpine@sha256:<digest>` line
+- `go.mod`: the `go <version>` line
